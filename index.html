@@ -1,0 +1,1443 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankit Yadav | Tech & Education Content Creator</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: {
+                            950: '#060913',
+                            900: '#0b1120',
+                            800: '#111827',
+                            700: '#1e293b',
+                        },
+                        brand: {
+                            orange: '#f97316',
+                            blue: '#3b82f6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom sleek scrollbar and glassmorphism utilities */
+        body {
+            background-color: #060913;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(17, 24, 39, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-card-hover {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .glass-card-hover:hover {
+            transform: translateY(-4px);
+            border-color: rgba(249, 115, 22, 0.35);
+            box-shadow: 0 12px 30px -10px rgba(249, 115, 22, 0.18);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fb923c 0%, #f97316 45%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bg-grid-pattern {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+        .animate-glow {
+            animation: pulse-glow 6s ease-in-out infinite;
+        }
+
+        /* Toast animation */
+        @keyframes slideInRight {
+            from { transform: translateX(120%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: slideInRight 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-orange-500/30 selection:text-orange-200 bg-grid-pattern">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-orange-500/15 rounded-full blur-[120px] animate-glow"></div>
+        <div class="absolute top-1/3 -right-32 w-96 h-96 bg-blue-500/15 rounded-full blur-[120px] animate-glow" style="animation-delay: 2s;"></div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#overview" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-blue-600 flex items-center justify-center text-white font-display font-bold text-lg shadow-lg shadow-orange-500/20 group-hover:scale-105 transition-transform">
+                        AY
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-bold text-white leading-none tracking-tight">Ankit Yadav</span>
+                        <span class="text-[11px] text-slate-400 font-medium">Tech & Ed Creator</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
+                    <a href="#overview" class="hover:text-orange-400 transition-colors">Overview</a>
+                    <a href="#analytics" class="hover:text-orange-400 transition-colors">Analytics</a>
+                    <a href="#featured" class="hover:text-orange-400 transition-colors">Featured Work</a>
+                    <a href="#services" class="hover:text-orange-400 transition-colors">Services</a>
+                    <a href="#credibility" class="hover:text-orange-400 transition-colors">Credibility</a>
+                    <a href="#contact" class="hover:text-orange-400 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Actions -->
+                <div class="flex items-center gap-3">
+                    <button id="openAdminBtn" class="relative inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition-all">
+                        <i class="fa-solid fa-sliders text-orange-400"></i>
+                        <span class="hidden sm:inline">Creator Admin</span>
+                        <span id="adminBadge" class="hidden absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-orange-500 text-white text-[10px] font-bold flex items-center justify-center shadow-md">0</span>
+                    </button>
+                    <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-orange-500 to-blue-600 hover:from-orange-400 hover:to-blue-500 text-white shadow-lg shadow-orange-500/20 transition-all">
+                        Book Collab
+                    </a>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobileMenuBtn" class="md:hidden p-2 rounded-xl bg-white/5 text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Nav -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-dark-900/95 backdrop-blur-xl px-4 py-4 space-y-2">
+            <a href="#overview" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-orange-400">Overview</a>
+            <a href="#analytics" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-orange-400">Analytics</a>
+            <a href="#featured" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-orange-400">Featured Work</a>
+            <a href="#services" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-orange-400">Services</a>
+            <a href="#credibility" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-orange-400">Credibility</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-lg text-sm text-orange-400 font-semibold hover:bg-white/5">Contact & Book Collab</a>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24 space-y-24">
+
+        <!-- 1. HERO SECTION -->
+        <section id="overview" class="pt-12 sm:pt-20">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-8 space-y-6">
+                    <!-- Dynamic Availability Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card border-orange-500/30 text-xs sm:text-sm font-medium text-orange-300">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-orange-500"></span>
+                        </span>
+                        <span id="availabilityBannerText">Available for Part-Time Remote Roles & Brand Collabs</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                        Hi, I’m <span class="gradient-text">Ankit Yadav</span>.<br>
+                        <span class="text-slate-100 text-2xl sm:text-3xl lg:text-4xl font-bold block mt-2">
+                            Tech & Education Content Creator | On-Camera Host
+                        </span>
+                    </h1>
+
+                    <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl">
+                        Final-year B.Tech (CS & IT) student at <strong class="text-white">Ajay Kumar Garg Engineering College (AKTU)</strong>, simplifying DSA, placement prep, coding projects, and college tech life in <span class="text-orange-400 font-semibold">Hindi & Hinglish</span> for India’s engineering students.
+                    </p>
+
+                    <!-- Primary CTAs -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#contact" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl bg-gradient-to-r from-orange-500 to-blue-600 hover:from-orange-400 hover:to-blue-500 text-white font-semibold text-sm shadow-xl shadow-orange-500/20 transition-all hover:scale-[1.02]">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Book a Collaboration
+                        </a>
+                        <a href="#analytics" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-2xl glass-card hover:bg-white/10 text-white font-semibold text-sm transition-all">
+                            <i class="fa-solid fa-chart-line text-blue-400"></i>
+                            View Analytics
+                        </a>
+                    </div>
+
+                    <!-- Direct Social Pills -->
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="https://www.instagram.com/ankit_yadav_ghazipuria/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/25 text-pink-300 text-xs font-semibold transition-all">
+                            <i class="fa-brands fa-instagram text-base"></i>
+                            @ankit_yadav_ghazipuria
+                        </a>
+                        <a href="https://www.youtube.com/@ankityadav_ghazipuria" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/25 text-red-300 text-xs font-semibold transition-all">
+                            <i class="fa-brands fa-youtube text-base"></i>
+                            ankityadav_ghazipuria
+                        </a>
+                        <a href="https://wa.me/919310460110" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-300 text-xs font-semibold transition-all">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            +91 9310460110
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Portfolio Stats & Quick Creator Card -->
+                <div class="lg:col-span-4 space-y-4">
+                    <div class="glass-card rounded-3xl p-6 border-white/10 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-orange-500/20 to-blue-500/20 blur-2xl rounded-full"></div>
+                        
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-orange-500 via-amber-500 to-blue-600 p-0.5 shadow-lg">
+                                <div class="w-full h-full rounded-[14px] bg-dark-900 flex items-center justify-center font-display text-2xl font-extrabold text-white">
+                                    AY
+                                </div>
+                            </div>
+                            <div>
+                                <h2 class="font-display font-bold text-lg text-white">Ankit Yadav</h2>
+                                <p class="text-xs text-slate-400">Hindi & Hinglish Tech Host</p>
+                                <div class="flex items-center gap-1.5 mt-1 text-[11px] text-emerald-400 font-medium">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                    <span>117K+ Peak Reel Views</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live Cloud Stats Bar -->
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <div class="bg-dark-950/70 rounded-2xl p-3.5 border border-white/5">
+                                <div class="flex items-center gap-1.5 text-slate-400 text-xs mb-1">
+                                    <i class="fa-regular fa-eye text-blue-400"></i>
+                                    <span>Portfolio Views</span>
+                                </div>
+                                <div id="livePortfolioViews" class="font-display text-2xl font-bold text-white">--</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5">Live cloud counter</div>
+                            </div>
+
+                            <div class="bg-dark-950/70 rounded-2xl p-3.5 border border-white/5">
+                                <div class="flex items-center gap-1.5 text-slate-400 text-xs mb-1">
+                                    <i class="fa-solid fa-hands-clapping text-orange-400"></i>
+                                    <span>Appreciations</span>
+                                </div>
+                                <div id="liveAppreciates" class="font-display text-2xl font-bold text-white">--</div>
+                                <div class="text-[10px] text-slate-500 mt-0.5">Visitor applause</div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Appreciate Button -->
+                        <button id="appreciateBtn" class="w-full py-3 px-4 rounded-2xl bg-white/5 hover:bg-orange-500/20 border border-white/10 hover:border-orange-500/40 text-sm font-semibold text-white flex items-center justify-center gap-2 transition-all active:scale-95">
+                            <i class="fa-solid fa-hands-clapping text-orange-400"></i>
+                            <span>Appreciate Portfolio</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. INSTAGRAM PERFORMANCE & ANALYTICS DASHBOARD -->
+        <section id="analytics" class="scroll-mt-24 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Verified Reach & Discovery</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1">Instagram Performance</h2>
+                </div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-300">
+                    <i class="fa-regular fa-calendar text-blue-400"></i>
+                    <span>30-Day Snapshot (as of 8 Dec 2026)</span>
+                </div>
+            </div>
+
+            <!-- 4 KPI Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="glass-card glass-card-hover rounded-3xl p-5 sm:p-6">
+                    <div class="w-10 h-10 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-play text-lg"></i>
+                    </div>
+                    <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">12,425<span class="text-orange-400 text-xl">*</span></div>
+                    <div class="text-sm font-medium text-slate-300 mt-1">Total Views</div>
+                    <div class="text-[11px] text-slate-500 mt-1">*Includes 416 views from Facebook</div>
+                </div>
+
+                <div class="glass-card glass-card-hover rounded-3xl p-5 sm:p-6">
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-users text-lg"></i>
+                    </div>
+                    <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">5,098</div>
+                    <div class="text-sm font-medium text-slate-300 mt-1">Unique Viewers</div>
+                    <div class="text-[11px] text-slate-500 mt-1">High organic student reach</div>
+                </div>
+
+                <div class="glass-card glass-card-hover rounded-3xl p-5 sm:p-6">
+                    <div class="w-10 h-10 rounded-xl bg-pink-500/15 text-pink-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-heart text-lg"></i>
+                    </div>
+                    <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">752</div>
+                    <div class="text-sm font-medium text-slate-300 mt-1">Interactions</div>
+                    <div class="text-[11px] text-slate-500 mt-1">Likes, shares, saves & comments</div>
+                </div>
+
+                <div class="glass-card glass-card-hover rounded-3xl p-5 sm:p-6">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-4">
+                        <i class="fa-solid fa-user-plus text-lg"></i>
+                    </div>
+                    <div class="font-display text-3xl sm:text-4xl font-extrabold text-white">501</div>
+                    <div class="text-sm font-medium text-slate-300 mt-1">Followers</div>
+                    <div class="text-[11px] text-slate-500 mt-1">High engagement-to-follower ratio</div>
+                </div>
+            </div>
+
+            <!-- Deep-Dive Breakdown Cards -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Progress Bars Card -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                    <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-orange-400"></i>
+                        Algorithmic Discovery & Reels Power
+                    </h3>
+
+                    <!-- Bar 1 -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-300 font-medium">Views from Non-Followers</span>
+                            <span class="font-bold text-orange-400">56.3%</span>
+                        </div>
+                        <div class="w-full h-3 bg-dark-950 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-orange-500 to-amber-400 rounded-full" style="width: 56.3%"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">Proves strong algorithmic discovery beyond existing followers.</p>
+                    </div>
+
+                    <!-- Bar 2 -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-300 font-medium">Views Driven by Reels</span>
+                            <span class="font-bold text-blue-400">79.5%</span>
+                        </div>
+                        <div class="w-full h-3 bg-dark-950 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full" style="width: 79.5%"></div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-1.5">Short-form hooks and pacing consistently dominate feed reach.</p>
+                    </div>
+
+                    <!-- Bar 3 -->
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="text-slate-300 font-medium">Interactions Driven by Reels</span>
+                            <span class="font-bold text-pink-400">54.9%</span>
+                        </div>
+                        <div class="w-full h-3 bg-dark-950 rounded-full overflow-hidden border border-white/5">
+                            <div class="h-full bg-gradient-to-r from-pink-500 to-orange-400 rounded-full" style="width: 54.9%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conversion & Profile Activity Card -->
+                <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 class="font-display text-lg font-bold text-white flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-fire text-blue-400"></i>
+                            Audience Action & Curiosity
+                        </h3>
+                        <p class="text-sm text-slate-400">
+                            Viewers don't just scroll past—they click through to explore tutorials, placement roadmaps, and tech resources.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-dark-950/70 rounded-2xl p-5 border border-white/5">
+                            <div class="text-xs text-slate-400 mb-1">Profile Visits</div>
+                            <div class="font-display text-3xl font-extrabold text-blue-400">386</div>
+                            <div class="text-[11px] text-slate-500 mt-1">High viewer curiosity</div>
+                        </div>
+                        <div class="bg-dark-950/70 rounded-2xl p-5 border border-white/5">
+                            <div class="text-xs text-slate-400 mb-1">Accounts Engaged</div>
+                            <div class="font-display text-3xl font-extrabold text-orange-400">247</div>
+                            <div class="text-[11px] text-slate-500 mt-1">Active tech community</div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-gradient-to-r from-orange-500/10 to-blue-500/10 border border-white/10 text-xs text-slate-300 flex items-center gap-3">
+                        <i class="fa-solid fa-lightbulb text-orange-400 text-lg"></i>
+                        <span>Ideal for EdTech brands, coding bootcamps, and developer tools targeting Indian B.Tech & CS students.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. FEATURED CONTENT & VIRAL HIGHLIGHTS -->
+        <section id="featured" class="scroll-mt-24 space-y-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Proven Virality & Niche Focus</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1">Featured Content & Viral Reels</h2>
+            </div>
+
+            <!-- Dynamic Viral Reels Grid (Synced with Firestore Settings) -->
+            <div id="featuredReelsGrid" class="grid md:grid-cols-2 gap-6">
+                <!-- Populated dynamically via JS with default viral reels + any admin updates -->
+            </div>
+
+            <!-- Interactive Content Pillars Filter / Tabs -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <h3 class="font-display text-xl font-bold text-white">Core Content Pillars</h3>
+                    <div id="pillarTabs" class="flex flex-wrap gap-2">
+                        <button data-pillar="dsa" class="pillar-tab px-4 py-2 rounded-xl text-xs font-semibold bg-orange-500 text-white transition-all">DSA Explainers</button>
+                        <button data-pillar="placement" class="pillar-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition-all">Placement Prep</button>
+                        <button data-pillar="projects" class="pillar-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition-all">Coding Build-Alongs</button>
+                        <button data-pillar="vlogs" class="pillar-tab px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition-all">College & Travel Vlogs</button>
+                    </div>
+                </div>
+
+                <!-- Pillar Content Display -->
+                <div id="pillarContent" class="p-6 rounded-2xl bg-dark-950/70 border border-white/5 transition-all">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SERVICES & COLLABORATION SELECTOR -->
+        <section id="services" class="scroll-mt-24 space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Work With Me</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1">Services & Collaboration Formats</h2>
+                <p class="text-slate-400 text-sm sm:text-base mt-2">Select a collaboration format below to automatically pre-fill your inquiry.</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Service 1 -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-orange-500/15 text-orange-400 flex items-center justify-center mb-5 text-xl">
+                            <i class="fa-solid fa-video"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Part-Time Remote Hosting</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            Dedicated on-camera Hindi & Hinglish host for EdTech platforms, YouTube channels, and coding bootcamps.
+                        </p>
+                    </div>
+                    <button onclick="selectService('Part-Time Remote Role')" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-orange-500 text-white text-xs font-semibold border border-white/10 hover:border-orange-500 transition-all">
+                        Select Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-pink-500/15 text-pink-400 flex items-center justify-center mb-5 text-xl">
+                            <i class="fa-solid fa-clapperboard"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Short-Form Reels & Shorts</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            High-retention scripting, hook optimization, and energetic delivery built for algorithmic discovery.
+                        </p>
+                    </div>
+                    <button onclick="selectService('Instagram Reel Collab')" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-pink-500 text-white text-xs font-semibold border border-white/10 hover:border-pink-500 transition-all">
+                        Select Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-blue-500/15 text-blue-400 flex items-center justify-center mb-5 text-xl">
+                            <i class="fa-brands fa-youtube"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Long-Form YouTube Tutorials</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            Structured DSA explainers, placement roadmaps, and full-stack coding walkthroughs in clear Hindi/Hinglish.
+                        </p>
+                    </div>
+                    <button onclick="selectService('YouTube Tutorial/Integration')" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-blue-500 text-white text-xs font-semibold border border-white/10 hover:border-blue-500 transition-all">
+                        Select Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5 text-xl">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2">Sponsored Integrations</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-6">
+                            Authentic, high-trust product integrations for developer tools, AI apps, and student learning platforms.
+                        </p>
+                    </div>
+                    <button onclick="selectService('EdTech Hosting')" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-emerald-500 text-white text-xs font-semibold border border-white/10 hover:border-emerald-500 transition-all">
+                        Select Service <i class="fa-solid fa-arrow-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. TECHNICAL CREDIBILITY & ACHIEVEMENTS -->
+        <section id="credibility" class="scroll-mt-24 space-y-8">
+            <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Subject-Matter Authority</span>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1">Technical Credibility & Achievements</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- Left: Experience, Project, Education -->
+                <div class="lg:col-span-7 space-y-5">
+                    <!-- Experience -->
+                    <div class="glass-card rounded-3xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <h3 class="font-display font-bold text-lg text-white">MERN Stack Software Intern</h3>
+                            <span class="px-3 py-1 rounded-full bg-blue-500/15 text-blue-300 text-xs font-semibold">March 2026 – April 2026</span>
+                        </div>
+                        <p class="text-sm text-orange-400 font-medium mb-3">BPH Technologies LLP</p>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Built <strong>8+ responsive React UI components</strong> for <em>FoodieFlow</em>, a production food ordering web application—giving me real-world engineering experience to back my coding tutorials.
+                        </p>
+                    </div>
+
+                    <!-- Featured Technical Project -->
+                    <div class="glass-card rounded-3xl p-6">
+                        <div class="flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-orange-400"></i>
+                            <h3 class="font-display font-bold text-lg text-white">Expense Tracker (MERN + Gemini AI)</h3>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">
+                            Full-stack MERN application featuring <strong>Gemini AI natural-language expense entry</strong>, allowing users to log and categorize expenses conversationally.
+                        </p>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="glass-card rounded-3xl p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                            <h3 class="font-display font-bold text-lg text-white">B.Tech, Computer Science & IT</h3>
+                            <span class="text-xs font-semibold text-slate-400">Expected June 2027</span>
+                        </div>
+                        <p class="text-sm text-slate-300">Ajay Kumar Garg Engineering College (AKTU)</p>
+                        <div class="mt-2 inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-semibold">
+                            <i class="fa-solid fa-graduation-cap"></i> CGPA: 7.7 / 10
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Achievements & Skills -->
+                <div class="lg:col-span-5 space-y-5">
+                    <!-- Achievements & Activities -->
+                    <div class="glass-card rounded-3xl p-6 space-y-4">
+                        <h3 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                            <i class="fa-solid fa-trophy text-orange-400"></i>
+                            Achievements & Activities
+                        </h3>
+                        <ul class="space-y-3.5 text-sm text-slate-300">
+                            <li class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-orange-500/15 text-orange-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-microphone-lines text-xs"></i></span>
+                                <div><strong class="text-white">Public Speaking:</strong> College debater with strong on-camera confidence and storytelling skills.</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-chalkboard-user text-xs"></i></span>
+                                <div><strong class="text-white">Community Educator:</strong> Slum Swaraj Foundation NGO volunteer experienced in simplifying concepts for learners.</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-code text-xs"></i></span>
+                                <div><strong class="text-white">DSA Credibility:</strong> Solved 250+ LeetCode problems, backing tutorials with hands-on practice.</div>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="w-7 h-7 rounded-lg bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0 mt-0.5"><i class="fa-solid fa-rocket text-xs"></i></span>
+                                <div><strong class="text-white">Tech Pitching:</strong> Pitched technical solutions at Smart India Hackathon, HackOrbit 2025, and Hackfinity.</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Skills Pills -->
+                    <div class="glass-card rounded-3xl p-6">
+                        <h3 class="font-display font-bold text-base text-white mb-4">Creator & Technical Skills</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/25 text-orange-300 text-xs font-medium">On-Camera Presentation</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/25 text-orange-300 text-xs font-medium">Short-Form Reels</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/25 text-orange-300 text-xs font-medium">Educational Content</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-orange-500/15 border border-orange-500/25 text-orange-300 text-xs font-medium">Vlogging</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-500/25 text-blue-300 text-xs font-medium">DSA</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-500/25 text-blue-300 text-xs font-medium">C++</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-500/25 text-blue-300 text-xs font-medium">JavaScript</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-500/25 text-blue-300 text-xs font-medium">MERN Stack</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-500/25 text-blue-300 text-xs font-medium">DBMS & OOP</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-slate-200 text-xs font-medium">Hindi & English</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CONTACT & COLLABORATION INQUIRY FORM (CLOUD BACKED) -->
+        <section id="contact" class="scroll-mt-24">
+            <div class="glass-card rounded-[32px] p-6 sm:p-10 lg:p-12 border-white/10">
+                <div class="grid lg:grid-cols-12 gap-10">
+                    <!-- Left: Direct Contact Details -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Let's Create Together</span>
+                            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white mt-1">Book a Collaboration</h2>
+                            <p class="text-sm text-slate-400 mt-3 leading-relaxed">
+                                Looking for an energetic, technically sharp Hindi/Hinglish creator to host your YouTube videos, grow your Reels, or connect with India’s engineering student community? Reach out directly or submit the form.
+                            </p>
+                        </div>
+
+                        <div class="space-y-3.5">
+                            <!-- Phone / WhatsApp -->
+                            <div class="p-4 rounded-2xl bg-dark-950/70 border border-white/5 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-phone"></i>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs text-slate-400">Phone / WhatsApp</div>
+                                        <a href="tel:+919310460110" class="text-sm font-semibold text-white hover:text-emerald-400 transition-colors">+91 9310460110</a>
+                                    </div>
+                                </div>
+                                <a href="https://wa.me/919310460110" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold transition-all">
+                                    WhatsApp
+                                </a>
+                            </div>
+
+                            <!-- Email with Copy Button -->
+                            <div class="p-4 rounded-2xl bg-dark-950/70 border border-white/5 flex items-center justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-blue-400 flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="text-xs text-slate-400">Email Address</div>
+                                        <a href="mailto:ankityadav93109310@gmail.com" class="text-sm font-semibold text-white hover:text-blue-400 transition-colors block truncate">ankityadav93109310@gmail.com</a>
+                                    </div>
+                                </div>
+                                <button id="copyEmailBtn" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 text-slate-200 text-xs font-semibold shrink-0 transition-all">
+                                    <i class="fa-regular fa-copy mr-1"></i>Copy
+                                </button>
+                            </div>
+
+                            <!-- Social Links -->
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <a href="https://www.instagram.com/ankit_yadav_ghazipuria/" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-pink-500/10 hover:bg-pink-500/20 border border-pink-500/20 flex items-center gap-2.5 text-xs font-semibold text-pink-300 transition-all">
+                                    <i class="fa-brands fa-instagram text-lg"></i>
+                                    <span class="truncate">Instagram</span>
+                                </a>
+                                <a href="https://www.youtube.com/@ankityadav_ghazipuria" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 flex items-center gap-2.5 text-xs font-semibold text-red-300 transition-all">
+                                    <i class="fa-brands fa-youtube text-lg"></i>
+                                    <span class="truncate">YouTube</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Firestore Inquiry Form -->
+                    <div class="lg:col-span-7">
+                        <form id="inquiryForm" class="space-y-4">
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Full Name *</label>
+                                    <input type="text" id="inqName" required placeholder="e.g. Priya Sharma" class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 focus:border-orange-500 focus:outline-none text-sm text-white placeholder-slate-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Brand / Company Name *</label>
+                                    <input type="text" id="inqCompany" required placeholder="e.g. CodeStack EdTech" class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 focus:border-orange-500 focus:outline-none text-sm text-white placeholder-slate-500">
+                                </div>
+                            </div>
+
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email or Phone *</label>
+                                    <input type="text" id="inqContact" required placeholder="email@company.com or +91..." class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 focus:border-orange-500 focus:outline-none text-sm text-white placeholder-slate-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Collaboration Type *</label>
+                                    <select id="inqType" required class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 focus:border-orange-500 focus:outline-none text-sm text-white">
+                                        <option value="Part-Time Remote Role">Part-Time Remote Role</option>
+                                        <option value="Instagram Reel Collab">Instagram Reel Collab</option>
+                                        <option value="YouTube Tutorial/Integration">YouTube Tutorial/Integration</option>
+                                        <option value="EdTech Hosting">EdTech Hosting</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Budget / Role Details</label>
+                                <input type="text" id="inqBudget" placeholder="e.g. Monthly retainer, per-video budget, or part-time WFH details" class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 focus:border-orange-500 focus:outline-none text-sm text-white placeholder-slate-500">
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-300 mb-1.5">Message / Brief *</label>
+                                <textarea id="inqMessage" rows="4" required placeholder="Tell me about your campaign, video format, timeline, or role..." class="w-full px-4 py-3 rounded-xl bg-dark-950/80 border border-white/10 focus:border-orange-500 focus:outline-none text-sm text-white placeholder-slate-500 resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" id="submitInquiryBtn" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-orange-500 to-blue-600 hover:from-orange-400 hover:to-blue-500 text-white font-semibold text-sm shadow-xl shadow-orange-500/20 transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Collaboration Inquiry</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 bg-dark-950/80 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div>© 2026 <strong class="text-white">Ankit Yadav</strong>. Tech & Education Content Creator.</div>
+            <div class="flex items-center gap-4">
+                <a href="https://www.instagram.com/ankit_yadav_ghazipuria/" target="_blank" rel="noopener noreferrer" class="hover:text-pink-400 transition-colors">Instagram</a>
+                <a href="https://www.youtube.com/@ankityadav_ghazipuria" target="_blank" rel="noopener noreferrer" class="hover:text-red-400 transition-colors">YouTube</a>
+                <button id="footerAdminBtn" class="hover:text-orange-400 transition-colors">Creator Admin</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CREATOR ADMIN DASHBOARD MODAL / DRAWER -->
+    <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-end bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-2xl h-full bg-dark-900 border-l border-white/10 flex flex-col shadow-2xl">
+            <!-- Modal Header -->
+            <div class="p-5 border-b border-white/10 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-display font-bold text-lg text-white">Creator Admin Dashboard</h2>
+                        <p class="text-xs text-slate-400">Real-time inquiries & live portfolio controls</p>
+                    </div>
+                </div>
+                <button id="closeAdminBtn" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white transition-all">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="px-5 pt-4 flex gap-2 border-b border-white/10">
+                <button id="tabInquiriesBtn" class="px-4 py-2.5 text-xs font-semibold border-b-2 border-orange-500 text-orange-400 transition-all">
+                    Collaboration Inquiries
+                </button>
+                <button id="tabSettingsBtn" class="px-4 py-2.5 text-xs font-semibold border-b-2 border-transparent text-slate-400 hover:text-white transition-all">
+                    Portfolio Settings & Reels
+                </button>
+            </div>
+
+            <!-- Tab 1: Inquiries List -->
+            <div id="adminInquiriesPane" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Status Filters -->
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div id="statusFilterGroup" class="flex flex-wrap gap-1.5">
+                        <button data-status="All" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-orange-500 text-white">All</button>
+                        <button data-status="New" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10">New</button>
+                        <button data-status="Contacted" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10">Contacted</button>
+                        <button data-status="Booked" class="status-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white/5 text-slate-300 hover:bg-white/10">Booked</button>
+                    </div>
+                    <span id="inquiryCountLabel" class="text-xs text-slate-400">0 inquiries</span>
+                </div>
+
+                <!-- Inquiries Container -->
+                <div id="inquiriesList" class="space-y-3">
+                    <div class="text-center py-12 text-slate-500 text-sm">Loading inquiries...</div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Portfolio Settings & Featured Reels -->
+            <div id="adminSettingsPane" class="hidden flex-1 overflow-y-auto p-5 space-y-6">
+                <!-- Availability Banner Editor -->
+                <div class="p-5 rounded-2xl bg-dark-950/70 border border-white/10 space-y-3">
+                    <h3 class="font-display font-bold text-sm text-white">Live Availability Status Banner</h3>
+                    <input type="text" id="adminBannerInput" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:border-orange-500 focus:outline-none">
+                    <button id="saveBannerBtn" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 text-white text-xs font-semibold transition-all">
+                        Save Banner
+                    </button>
+                </div>
+
+                <!-- Featured Reels Editor -->
+                <div class="p-5 rounded-2xl bg-dark-950/70 border border-white/10 space-y-4">
+                    <h3 class="font-display font-bold text-sm text-white">Add / Update Featured Reel</h3>
+                    <div class="space-y-3">
+                        <input type="text" id="reelTitleInput" placeholder="Reel Title (e.g. DSA Roadmap 2026)" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:border-blue-500 focus:outline-none">
+                        <div class="grid grid-cols-2 gap-3">
+                            <input type="text" id="reelViewsInput" placeholder="Views (e.g. 45K+ Views)" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:border-blue-500 focus:outline-none">
+                            <input type="url" id="reelUrlInput" placeholder="Instagram/YouTube URL" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:border-blue-500 focus:outline-none">
+                        </div>
+                        <input type="text" id="reelDescInput" placeholder="Short description of the reel..." class="w-full px-3.5 py-2.5 rounded-xl bg-dark-900 border border-white/10 text-sm text-white focus:border-blue-500 focus:outline-none">
+                        <button id="addReelBtn" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold transition-all">
+                            <i class="fa-solid fa-plus mr-1"></i> Add Featured Reel
+                        </button>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10">
+                        <h4 class="text-xs font-semibold text-slate-400 mb-2">Current Featured Reels</h4>
+                        <div id="adminReelsList" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- APPLICATION LOGIC & FIREBASE INTEGRATION -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            collection,
+            increment
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // ==========================================
+        // 1. STATIC CONTENT & STATE
+        // ==========================================
+        const DEFAULT_BANNER = "Available for Part-Time Remote Roles & Brand Collabs";
+        const DEFAULT_REELS = [
+            {
+                id: "default-1",
+                title: "Unthinkable Placement Drive",
+                views: "117K+ Views",
+                desc: "Real-world campus placement drive breakdown, interview insights, and actionable tips for engineering students.",
+                url: "https://www.instagram.com/ankit_yadav_ghazipuria/",
+                badge: "Viral Highlight"
+            },
+            {
+                id: "default-2",
+                title: "Student Life Reality",
+                views: "30.5K+ Views",
+                desc: "Relatable engineering college storytelling that sparks high shares, saves, and authentic student discussions.",
+                url: "https://www.instagram.com/ankit_yadav_ghazipuria/",
+                badge: "High Engagement"
+            }
+        ];
+
+        const PILLAR_DATA = {
+            dsa: {
+                title: "DSA & Coding Explainers",
+                icon: "fa-code",
+                color: "text-orange-400",
+                desc: "Breaking down Data Structures, Algorithms, C++, JavaScript, and core CS concepts into crisp, beginner-friendly Hindi & Hinglish videos backed by 250+ solved LeetCode problems.",
+                highlights: ["Visual logic breakdowns", "Time & space complexity simplified", "Beginner-friendly Hinglish delivery"]
+            },
+            placement: {
+                title: "Placement Preparation & Roadmaps",
+                icon: "fa-briefcase",
+                color: "text-blue-400",
+                desc: "Honest campus drive breakdowns, off-campus strategies, and interview prep roadmaps tailored for B.Tech students across Tier-2 & Tier-3 colleges.",
+                highlights: ["Real company drive insights (117K+ views)", "Resume & interview tips", "Actionable semester-wise plans"]
+            },
+            projects: {
+                title: "Coding Project Build-Alongs",
+                icon: "fa-laptop-code",
+                color: "text-emerald-400",
+                desc: "Step-by-step MERN stack and AI-powered project walkthroughs showing students how to build portfolio-ready apps like Expense Tracker with Gemini AI.",
+                highlights: ["Full-stack MERN architecture", "Practical UI/UX components", "AI API integration tutorials"]
+            },
+            vlogs: {
+                title: "College Life & Travel Vlogs",
+                icon: "fa-compass",
+                color: "text-pink-400",
+                desc: "Authentic on-camera storytelling from engineering college life and travel experiences—building high audience trust and personal brand recall.",
+                highlights: ["Relatable student storytelling (30.5K+ views)", "High comment & share rates", "Natural on-camera charisma"]
+            }
+        };
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let appId = typeof __app_id !== 'undefined' ? __app_id : 'ankit-creator-portfolio';
+        let allInquiries = [];
+        let currentFilterStatus = 'All';
+        let currentReels = [...DEFAULT_REELS];
+
+        // ==========================================
+        // 2. UI HELPER FUNCTIONS
+        // ==========================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            const bgClass = type === 'error'
+                ? 'bg-red-500/90 border-red-400/50'
+                : 'bg-dark-800/95 border-orange-500/40';
+            const icon = type === 'error'
+                ? '<i class="fa-solid fa-circle-exclamation text-white"></i>'
+                : '<i class="fa-solid fa-circle-check text-orange-400"></i>';
+
+            toast.className = `toast-enter pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-2xl border ${bgClass} text-white text-xs sm:text-sm font-medium shadow-2xl backdrop-blur-md`;
+            toast.innerHTML = `${icon}<span>${message}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(120%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // Expose selectService globally for onclick handlers
+        window.selectService = function(serviceValue) {
+            const selectEl = document.getElementById('inqType');
+            if (selectEl) {
+                selectEl.value = serviceValue;
+            }
+            const contactSection = document.getElementById('contact');
+            if (contactSection) {
+                contactSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            showToast(`Selected: ${serviceValue}`);
+        };
+
+        function renderPillar(key) {
+            const data = PILLAR_DATA[key];
+            const container = document.getElementById('pillarContent');
+            if (!data || !container) return;
+
+            container.innerHTML = `
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                    <div class="space-y-3 max-w-2xl">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid ${data.icon} ${data.color} text-xl"></i>
+                            <h4 class="font-display font-bold text-lg text-white">${data.title}</h4>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed">${data.desc}</p>
+                    </div>
+                    <div class="flex flex-wrap md:flex-col gap-2 shrink-0">
+                        ${data.highlights.map(h => `
+                            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200">
+                                <i class="fa-solid fa-check text-orange-400 text-[10px]"></i>
+                                <span>${h}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFeaturedReels() {
+            const grid = document.getElementById('featuredReelsGrid');
+            const adminList = document.getElementById('adminReelsList');
+            if (!grid) return;
+
+            grid.innerHTML = currentReels.map((reel) => `
+                <div class="glass-card glass-card-hover rounded-3xl p-6 sm:p-7 flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-orange-500/10 rounded-full blur-2xl"></div>
+                    <div>
+                        <div class="flex items-center justify-between gap-3 mb-4">
+                            <span class="px-3 py-1 rounded-full bg-orange-500/15 border border-orange-500/25 text-orange-300 text-xs font-bold">
+                                <i class="fa-solid fa-fire mr-1"></i> ${reel.views}
+                            </span>
+                            <span class="text-xs text-slate-400 font-medium">${reel.badge || 'Featured Reel'}</span>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-2">“${reel.title}”</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">${reel.desc}</p>
+                    </div>
+                    <a href="${reel.url || 'https://www.instagram.com/ankit_yadav_ghazipuria/'}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-xs font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+                        <span>Watch on Instagram</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            `).join('');
+
+            if (adminList) {
+                adminList.innerHTML = currentReels.map((reel, idx) => `
+                    <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-dark-900 border border-white/10 text-xs">
+                        <div class="truncate">
+                            <span class="font-semibold text-white">${reel.title}</span>
+                            <span class="text-orange-400 ml-1.5">(${reel.views})</span>
+                        </div>
+                        <button onclick="removeReel(${idx})" class="text-red-400 hover:text-red-300 px-2 py-1 rounded-lg bg-red-500/10">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function renderInquiries() {
+            const list = document.getElementById('inquiriesList');
+            const countLabel = document.getElementById('inquiryCountLabel');
+            const badge = document.getElementById('adminBadge');
+
+            const newCount = allInquiries.filter(i => i.status === 'New').length;
+            if (badge) {
+                if (newCount > 0) {
+                    badge.textContent = newCount;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.classList.add('hidden');
+                }
+            }
+
+            const filtered = currentFilterStatus === 'All'
+                ? allInquiries
+                : allInquiries.filter(i => i.status === currentFilterStatus);
+
+            if (countLabel) {
+                countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'inquiry' : 'inquiries'}`;
+            }
+
+            if (!list) return;
+            if (filtered.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12 rounded-2xl bg-dark-950/50 border border-white/5 text-slate-400 text-sm">
+                        <i class="fa-regular fa-inbox text-2xl mb-2 block text-slate-500"></i>
+                        No inquiries found for "${currentFilterStatus}".
+                    </div>
+                `;
+                return;
+            }
+
+            list.innerHTML = filtered.map(inq => {
+                const dateStr = inq.createdAt ? new Date(inq.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : 'Just now';
+                const statusColors = {
+                    'New': 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+                    'Contacted': 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+                    'Booked': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                };
+                const badgeStyle = statusColors[inq.status] || statusColors['New'];
+
+                return `
+                    <div class="p-4 rounded-2xl bg-dark-950/80 border border-white/10 space-y-3">
+                        <div class="flex flex-wrap items-start justify-between gap-2">
+                            <div>
+                                <div class="font-display font-bold text-white text-sm">${inq.name} <span class="text-slate-400 font-normal">• ${inq.company}</span></div>
+                                <div class="text-xs text-blue-400 mt-0.5">${inq.contact}</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold ${badgeStyle}">${inq.status}</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 text-[11px]">
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-slate-300">${inq.type}</span>
+                            ${inq.budget ? `<span class="px-2.5 py-1 rounded-md bg-white/5 text-emerald-300">${inq.budget}</span>` : ''}
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed bg-dark-900/80 p-3 rounded-xl border border-white/5">${inq.message}</p>
+                        <div class="flex items-center justify-between pt-1">
+                            <span class="text-[11px] text-slate-500">${dateStr}</span>
+                            <div class="flex items-center gap-2">
+                                <select onchange="updateInquiryStatus('${inq.id}', this.value)" class="px-2.5 py-1 rounded-lg bg-dark-900 border border-white/10 text-xs text-slate-200 focus:outline-none">
+                                    <option value="New" ${inq.status === 'New' ? 'selected' : ''}>New</option>
+                                    <option value="Contacted" ${inq.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                                    <option value="Booked" ${inq.status === 'Booked' ? 'selected' : ''}>Booked</option>
+                                </select>
+                                <button onclick="deleteInquiry('${inq.id}')" class="p-1.5 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs transition-all" title="Delete Inquiry">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 3. FIREBASE INITIALIZATION & REAL-TIME SYNC
+        // ==========================================
+        async function initFirebase() {
+            try {
+                if (typeof __firebase_config === 'undefined') {
+                    console.warn("Firebase config not found. Running in local preview mode.");
+                    document.getElementById('livePortfolioViews').textContent = '1,240';
+                    document.getElementById('liveAppreciates').textContent = '184';
+                    return;
+                }
+
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // RULE 3: Authenticate FIRST before any Firestore operations
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+
+                if (!currentUser) return;
+
+                setupLiveStats();
+                setupLiveSettings();
+                setupLiveInquiries();
+            } catch (err) {
+                console.error("Firebase init error:", err);
+                showToast("Running in offline preview mode", "error");
+            }
+        }
+
+        async function setupLiveStats() {
+            if (!currentUser || !db) return;
+            const statsRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'stats');
+
+            // Increment portfolio view count on visit
+            try {
+                await setDoc(statsRef, { views: increment(1) }, { merge: true });
+            } catch (e) {
+                console.error("Error incrementing views:", e);
+            }
+
+            // Listen to real-time stats
+            onSnapshot(statsRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    document.getElementById('livePortfolioViews').textContent = (data.views || 1).toLocaleString();
+                    document.getElementById('liveAppreciates').textContent = (data.appreciates || 0).toLocaleString();
+                } else {
+                    document.getElementById('livePortfolioViews').textContent = '1';
+                    document.getElementById('liveAppreciates').textContent = '0';
+                }
+            }, (error) => {
+                console.error("Stats snapshot error:", error);
+            });
+        }
+
+        function setupLiveSettings() {
+            if (!currentUser || !db) return;
+            const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'settings');
+
+            onSnapshot(settingsRef, (snap) => {
+                if (snap.exists()) {
+                    const data = snap.data();
+                    const bannerText = data.availabilityBanner || DEFAULT_BANNER;
+                    document.getElementById('availabilityBannerText').textContent = bannerText;
+                    document.getElementById('adminBannerInput').value = bannerText;
+
+                    if (Array.isArray(data.featuredReels) && data.featuredReels.length > 0) {
+                        currentReels = data.featuredReels;
+                    } else {
+                        currentReels = [...DEFAULT_REELS];
+                    }
+                    renderFeaturedReels();
+                } else {
+                    document.getElementById('adminBannerInput').value = DEFAULT_BANNER;
+                    renderFeaturedReels();
+                }
+            }, (error) => {
+                console.error("Settings snapshot error:", error);
+            });
+        }
+
+        function setupLiveInquiries() {
+            if (!currentUser || !db) return;
+            const inquiriesCol = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries');
+
+            // RULE 2: Simple collection query, sort in JS memory
+            onSnapshot(inquiriesCol, (snapshot) => {
+                const items = [];
+                snapshot.forEach((docSnap) => {
+                    items.push({ id: docSnap.id, ...docSnap.data() });
+                });
+                // Sort newest first in JS
+                items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                allInquiries = items;
+                renderInquiries();
+            }, (error) => {
+                console.error("Inquiries snapshot error:", error);
+            });
+        }
+
+        // ==========================================
+        // 4. INTERACTIVE & ADMIN ACTIONS
+        // ==========================================
+        // Appreciate button
+        document.getElementById('appreciateBtn').addEventListener('click', async () => {
+            const btn = document.getElementById('appreciateBtn');
+            btn.classList.add('scale-95');
+            setTimeout(() => btn.classList.remove('scale-95'), 150);
+
+            if (!currentUser || !db) {
+                const el = document.getElementById('liveAppreciates');
+                el.textContent = (parseInt(el.textContent.replace(/,/g, '')) || 0) + 1;
+                showToast("Thanks for appreciating Ankit's portfolio!");
+                return;
+            }
+
+            try {
+                const statsRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'stats');
+                await setDoc(statsRef, { appreciates: increment(1) }, { merge: true });
+                showToast("Thanks for the appreciation! 👏");
+            } catch (err) {
+                console.error("Appreciate error:", err);
+                showToast("Could not record appreciation", "error");
+            }
+        });
+
+        // Inquiry Form Submission
+        document.getElementById('inquiryForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submitInquiryBtn');
+            const originalHTML = submitBtn.innerHTML;
+
+            const payload = {
+                name: document.getElementById('inqName').value.trim(),
+                company: document.getElementById('inqCompany').value.trim(),
+                contact: document.getElementById('inqContact').value.trim(),
+                type: document.getElementById('inqType').value,
+                budget: document.getElementById('inqBudget').value.trim(),
+                message: document.getElementById('inqMessage').value.trim(),
+                status: 'New',
+                createdAt: Date.now()
+            };
+
+            if (!payload.name || !payload.company || !payload.contact || !payload.message) {
+                showToast("Please fill in all required fields.", "error");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+            try {
+                if (currentUser && db) {
+                    const inquiriesCol = collection(db, 'artifacts', appId, 'public', 'data', 'inquiries');
+                    await addDoc(inquiriesCol, payload);
+                } else {
+                    allInquiries.unshift({ id: 'local-' + Date.now(), ...payload });
+                    renderInquiries();
+                }
+
+                e.target.reset();
+                showToast("Collaboration inquiry sent! Ankit will respond shortly.");
+            } catch (err) {
+                console.error("Submit inquiry error:", err);
+                showToast("Failed to send inquiry. Please try WhatsApp or Email.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHTML;
+            }
+        });
+
+        // Admin: Update Inquiry Status
+        window.updateInquiryStatus = async function(id, newStatus) {
+            try {
+                if (currentUser && db && !id.startsWith('local-')) {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', id);
+                    await updateDoc(ref, { status: newStatus });
+                } else {
+                    const item = allInquiries.find(i => i.id === id);
+                    if (item) item.status = newStatus;
+                    renderInquiries();
+                }
+                showToast(`Inquiry marked as ${newStatus}`);
+            } catch (err) {
+                console.error("Update status error:", err);
+                showToast("Failed to update status", "error");
+            }
+        };
+
+        // Admin: Delete Inquiry
+        window.deleteInquiry = async function(id) {
+            try {
+                if (currentUser && db && !id.startsWith('local-')) {
+                    const ref = doc(db, 'artifacts', appId, 'public', 'data', 'inquiries', id);
+                    await deleteDoc(ref);
+                } else {
+                    allInquiries = allInquiries.filter(i => i.id !== id);
+                    renderInquiries();
+                }
+                showToast("Inquiry deleted");
+            } catch (err) {
+                console.error("Delete inquiry error:", err);
+                showToast("Failed to delete inquiry", "error");
+            }
+        };
+
+        // Admin: Save Availability Banner
+        document.getElementById('saveBannerBtn').addEventListener('click', async () => {
+            const newBanner = document.getElementById('adminBannerInput').value.trim();
+            if (!newBanner) return;
+
+            try {
+                if (currentUser && db) {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'settings');
+                    await setDoc(settingsRef, { availabilityBanner: newBanner }, { merge: true });
+                } else {
+                    document.getElementById('availabilityBannerText').textContent = newBanner;
+                }
+                showToast("Availability banner updated live!");
+            } catch (err) {
+                console.error("Banner update error:", err);
+                showToast("Failed to update banner", "error");
+            }
+        });
+
+        // Admin: Add Featured Reel
+        document.getElementById('addReelBtn').addEventListener('click', async () => {
+            const title = document.getElementById('reelTitleInput').value.trim();
+            const views = document.getElementById('reelViewsInput').value.trim() || 'Featured';
+            const url = document.getElementById('reelUrlInput').value.trim() || 'https://www.instagram.com/ankit_yadav_ghazipuria/';
+            const desc = document.getElementById('reelDescInput').value.trim() || 'Tech & education short-form video.';
+
+            if (!title) {
+                showToast("Please enter a reel title", "error");
+                return;
+            }
+
+            const updatedReels = [...currentReels, { id: 'reel-' + Date.now(), title, views, url, desc, badge: 'Featured Reel' }];
+
+            try {
+                if (currentUser && db) {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'settings');
+                    await setDoc(settingsRef, { featuredReels: updatedReels }, { merge: true });
+                } else {
+                    currentReels = updatedReels;
+                    renderFeaturedReels();
+                }
+                document.getElementById('reelTitleInput').value = '';
+                document.getElementById('reelViewsInput').value = '';
+                document.getElementById('reelUrlInput').value = '';
+                document.getElementById('reelDescInput').value = '';
+                showToast("Featured reel added!");
+            } catch (err) {
+                console.error("Add reel error:", err);
+                showToast("Failed to add reel", "error");
+            }
+        });
+
+        // Admin: Remove Featured Reel
+        window.removeReel = async function(index) {
+            const updatedReels = currentReels.filter((_, i) => i !== index);
+            try {
+                if (currentUser && db) {
+                    const settingsRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'settings');
+                    await setDoc(settingsRef, { featuredReels: updatedReels }, { merge: true });
+                } else {
+                    currentReels = updatedReels;
+                    renderFeaturedReels();
+                }
+                showToast("Reel removed");
+            } catch (err) {
+                console.error("Remove reel error:", err);
+                showToast("Failed to remove reel", "error");
+            }
+        };
+
+        // ==========================================
+        // 5. EVENT LISTENERS (NAV, TABS, COPY, MODAL)
+        // ==========================================
+        // Mobile Menu
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // Copy Email (iframe-safe execCommand)
+        document.getElementById('copyEmailBtn').addEventListener('click', () => {
+            const temp = document.createElement('textarea');
+            temp.value = 'ankityadav93109310@gmail.com';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+            showToast("Email copied to clipboard!");
+        });
+
+        // Pillar Tabs
+        document.querySelectorAll('.pillar-tab').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.pillar-tab').forEach(b => {
+                    b.classList.remove('bg-orange-500', 'text-white');
+                    b.classList.add('bg-white/5', 'text-slate-300');
+                });
+                btn.classList.remove('bg-white/5', 'text-slate-300');
+                btn.classList.add('bg-orange-500', 'text-white');
+                renderPillar(btn.dataset.pillar);
+            });
+        });
+
+        // Admin Modal Open/Close
+        const adminModal = document.getElementById('adminModal');
+        const openAdmin = () => adminModal.classList.remove('hidden');
+        const closeAdmin = () => adminModal.classList.add('hidden');
+
+        document.getElementById('openAdminBtn').addEventListener('click', openAdmin);
+        document.getElementById('footerAdminBtn').addEventListener('click', openAdmin);
+        document.getElementById('closeAdminBtn').addEventListener('click', closeAdmin);
+        adminModal.addEventListener('click', (e) => {
+            if (e.target === adminModal) closeAdmin();
+        });
+
+        // Admin Tabs
+        const tabInqBtn = document.getElementById('tabInquiriesBtn');
+        const tabSetBtn = document.getElementById('tabSettingsBtn');
+        const paneInq = document.getElementById('adminInquiriesPane');
+        const paneSet = document.getElementById('adminSettingsPane');
+
+        tabInqBtn.addEventListener('click', () => {
+            paneInq.classList.remove('hidden');
+            paneSet.classList.add('hidden');
+            tabInqBtn.classList.add('border-orange-500', 'text-orange-400');
+            tabInqBtn.classList.remove('border-transparent', 'text-slate-400');
+            tabSetBtn.classList.remove('border-orange-500', 'text-orange-400');
+            tabSetBtn.classList.add('border-transparent', 'text-slate-400');
+        });
+
+        tabSetBtn.addEventListener('click', () => {
+            paneSet.classList.remove('hidden');
+            paneInq.classList.add('hidden');
+            tabSetBtn.classList.add('border-orange-500', 'text-orange-400');
+            tabSetBtn.classList.remove('border-transparent', 'text-slate-400');
+            tabInqBtn.classList.remove('border-orange-500', 'text-orange-400');
+            tabInqBtn.classList.add('border-transparent', 'text-slate-400');
+        });
+
+        // Inquiry Status Filter Buttons
+        document.querySelectorAll('.status-filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.status-filter-btn').forEach(b => {
+                    b.classList.remove('bg-orange-500', 'text-white');
+                    b.classList.add('bg-white/5', 'text-slate-300');
+                });
+                btn.classList.remove('bg-white/5', 'text-slate-300');
+                btn.classList.add('bg-orange-500', 'text-white');
+                currentFilterStatus = btn.dataset.status;
+                renderInquiries();
+            });
+        });
+
+        // Initial Render & Boot
+        renderPillar('dsa');
+        renderFeaturedReels();
+        initFirebase();
+    </script>
+</body>
+</html>
